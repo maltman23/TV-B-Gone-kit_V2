@@ -1,6 +1,6 @@
 /**************************************************
 
-TV-B-Gone WORLDcodes for Arduino version 0.002
+TV-B-Gone WORLDcodes for Arduino version 0.5
 
   The original TV-B-Gone kit firmware is:
   TV-B-Gone Firmware version 1.2
@@ -46,8 +46,11 @@ TV-B-Gone WORLDcodes for Arduino version 0.002
   29-Mar-2026   Mitch Altman
   Updated transmission sequence and added the newest POWER-Codes from the TV-B-Gone kit v1.3 WORLDcodes.c file
 
+  8-Nov-2026    Mitch Altman
+  Change from V2 r3 to V2 r4 (one pushbutton switch for "Do It !" plus a slide switch to determing Zone EU or NA)
+  WORLDcodes also updated to include more POWER-codes and duplicate POWER-codes removed
 
-
+
   Creative Commons CC BY-SA 4.0
   This license enables reusers to distribute, remix, adapt, and build
   upon the material in any medium or format, so long as attribution is
@@ -68,6 +71,7 @@ TV-B-Gone WORLDcodes for Arduino version 0.002
 
    Table of POWER codes
    Codes captured from Generation 3 TV-B-Gone by Limor Fried & Mitch Altman
+      With updated codes added in 2026
 
    This version of WORLDcodes does not compress the indices to the On-Time/Off-Time pair tables for each POWER-Code.
 
@@ -111,9 +115,10 @@ TV-B-Gone WORLDcodes for Arduino version 0.002
 //=================================================
 //=================================================
 //
-// Here are the latest 10 POWER-codes, 
+// Below are the latest POWER-codes, 
 //    added from the TV-B-Gone v1.3 WORLDcodes.c file, 
 //    and modified for the new format (without index compression)
+//    with the new codes from 2026 (with some duplicates removed)
 //
 //=================================================
 //=================================================
@@ -159,6 +164,61 @@ struct IrCode code_TCLCode = {
 	34,		// number of On-Time/Off-Time pairs in this POWER-Code
 	code_TCLPairs,
 	code_TCLSequence
+};
+
+
+// code_TCL2 (TCL-3879)
+//
+// table of On-Time/Off-Time pairs
+uint32_t code_TCL2Pairs[] = {
+      8923,   4452,  // Index 0
+       573,    540,  // Index 1
+       573,   1656,  // Index 2
+       572,  40721,  // Index 3
+      8923,   2242   // Index 4
+};
+// table of indices to On-Time/Off-Time pairs
+uint8_t code_TCL2Sequence[] = {
+    0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 
+    2, 2, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 
+    1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 4, 1
+};
+// POWER-Code table
+struct IrCode code_TCL2Code = {
+    38420,   /* carrier frequency (Hz) */
+    36,      /* number of on/off pairs */
+    code_TCL2Pairs,
+    code_TCL2Sequence
+};
+
+
+// code_TCL3 (TCL-2434)
+//
+// table of On-Time/Off-Time pairs
+uint32_t code_TCL3Pairs[] = {
+      3960,   3964,  // Index 0
+       492,   1984,  // Index 1
+       491,    994,  // Index 2
+       492,   7949   // Index 3
+};
+// table of indices to On-Time/Off-Time pairs
+uint8_t code_TCL3Sequence[] = {
+    0, 1, 1, 1, 1, 2, 2, 1, 2, 1, 2, 1, 
+    2, 2, 2, 2, 2, 1, 1, 2, 1, 2, 1, 2, 
+    1, 3, 0, 1, 1, 1, 1, 2, 2, 1, 2, 1, 
+    2, 1, 2, 2, 2, 2, 2, 1, 1, 2, 1, 2, 
+    1, 2, 1, 3, 0, 1, 1, 1, 1, 2, 2, 1, 
+    2, 1, 2, 1, 2, 2, 2, 2, 2, 1, 1, 2, 
+    1, 2, 1, 2, 1, 3, 0, 1, 1, 1, 1, 2, 
+    2, 1, 2, 1, 2, 1, 2, 2, 2, 2, 2, 1, 
+    1, 2, 1, 2, 1, 2, 1, 1
+};
+// POWER-Code table
+struct IrCode code_TCL3Code = {
+    38590,   /* carrier frequency (Hz) */
+    104,     /* number of on/off pairs */
+    code_TCL3Pairs,
+    code_TCL3Sequence
 };
 
 
@@ -1062,6 +1122,7 @@ struct IrCode code_na030Code  = {
 };
 
 
+/*
 // code_na031
 //
 // table of On-Time/Off-Time pairs
@@ -1083,6 +1144,7 @@ struct IrCode code_na031Code  = {
   code_na031Pairs,
   code_na031Sequence
 };
+*/
 
 
 // code_na032
@@ -4775,6 +4837,7 @@ struct IrCode code_eu051Code  = {
 };
 
 
+/*
 // code_eu052
 //
 // table of On-Time/Off-Time pairs
@@ -4795,6 +4858,7 @@ struct IrCode code_eu052Code  = {
   code_eu052Pairs,
   code_eu052Sequence
 };
+*/
 
 
 // code_eu053
@@ -5573,6 +5637,7 @@ struct IrCode code_eu086Code  = {
 };
 
 
+/*
 // code_eu087
 //
 // table of On-Time/Off-Time pairs
@@ -5591,7 +5656,7 @@ struct IrCode code_eu087Code  = {
   24,        // number of On-Time/Off-Time pairs in this POWER-Code
   code_eu087Pairs,
   code_eu087Sequence
-};
+};*/
 
 
 // code_eu088
@@ -6022,6 +6087,7 @@ struct IrCode code_eu106Code  = {
 };
 
 
+/*
 // code_eu107
 //
 // table of On-Time/Off-Time pairs
@@ -6043,6 +6109,7 @@ struct IrCode code_eu107Code  = {
   code_eu107Pairs,
   code_eu107Sequence
 };
+*/
 
 
 // code_eu108
@@ -6395,6 +6462,7 @@ struct IrCode code_eu122Code  = {
 };
 
 
+/*
 // code_eu123
 //
 // table of On-Time/Off-Time pairs
@@ -6414,7 +6482,7 @@ struct IrCode code_eu123Code  = {
   24,        // number of On-Time/Off-Time pairs in this POWER-Code
   code_eu123Pairs,
   code_eu123Sequence
-};
+};*/
 
 
 // code_eu124
@@ -6742,6 +6810,7 @@ struct IrCode code_eu137Code  = {
 };
 
 
+/*
 // code_eu138
 //
 // table of On-Time/Off-Time pairs
@@ -6761,8 +6830,10 @@ struct IrCode code_eu138Code  = {
   code_eu138Pairs,
   code_eu138Sequence
 };
+*/
 
 
+/*
 // code_eu139
 //
 // table of On-Time/Off-Time pairs
@@ -6784,6 +6855,7 @@ struct IrCode code_eu139Code  = {
   code_eu139Pairs,
   code_eu139Sequence
 };
+*/
 
 
 
@@ -6807,20 +6879,23 @@ extern "C" struct IrCode * NApowerCodes[]  = {
   &code_na008Code,
   &code_na009Code,
   &code_TCLCode,
+  &code_RokuCode,
   &code_GrundigCode,
   &code_SamsungCode,
   &code_na010Code,
   &code_na011Code,
   &code_na012Code,
+  &code_TCL2Code,
+  &code_TCL3Code,
   &code_na013Code,
   &code_na014Code,
   &code_na015Code,
   &code_na016Code,
   &code_na017Code,
   &code_na018Code,
-  &code_RokuCode,
   &code_Samsung2Code,
   &code_na019Code,
+  &code_samsungOFFCode,
   &code_na021Code,
   &code_na022Code,
   &code_na023Code,
@@ -6832,7 +6907,7 @@ extern "C" struct IrCode * NApowerCodes[]  = {
   &code_na028Code,
   &code_na029Code,
   &code_na030Code,
-  &code_na031Code,
+  //&code_na031Code,
   &code_ToshibaCode,
   &code_na032Code,
   &code_na033Code,
@@ -6915,7 +6990,6 @@ extern "C" struct IrCode * NApowerCodes[]  = {
   &code_na112Code,
   &code_na113Code,
   &code_na114Code,
-  &code_samsungOFFCode,
   &code_na115Code,
   &code_na116Code,
   &code_na117Code,
@@ -6954,20 +7028,23 @@ extern "C" struct IrCode * EUpowerCodes[]  = {
     &code_eu011Code,
     &code_NECCode,
     &code_TCLCode,
+    &code_RokuCode,
     &code_GrundigCode,
     &code_SamsungCode,
     &code_eu012Code,
     &code_na136Code,
     &code_na021Code,
+    &code_TCL2Code,
+    &code_TCL3Code,
     &code_na018Code,
     &code_eu016Code,
     &code_eu017Code,
     &code_na123Code,
     &code_eu019Code,
     &code_eu020Code,
-    &code_RokuCode,
     &code_Samsung2Code,
     &code_eu021Code,
+    &code_samsungOFFCode,
     &code_eu022Code,
     &code_na022Code,
     &code_eu024Code,
@@ -6998,7 +7075,7 @@ extern "C" struct IrCode * EUpowerCodes[]  = {
     &code_eu049Code,
     &code_eu050Code,
     &code_eu051Code,
-    &code_eu052Code,
+    //&code_eu052Code,
     &code_eu053Code,
     &code_eu054Code,
     &code_eu055Code,
@@ -7032,7 +7109,7 @@ extern "C" struct IrCode * EUpowerCodes[]  = {
     &code_eu084Code,
     &code_eu085Code,
     &code_eu086Code,
-    &code_eu087Code,
+    //&code_eu087Code,
     &code_eu088Code,
     &code_eu089Code,
     &code_eu090Code,
@@ -7052,7 +7129,7 @@ extern "C" struct IrCode * EUpowerCodes[]  = {
     &code_eu104Code,
     &code_eu105Code,
     &code_eu106Code,
-    &code_eu107Code,
+    //&code_eu107Code,
     &code_eu108Code,
     &code_eu109Code,
     &code_na092Code,
@@ -7060,7 +7137,6 @@ extern "C" struct IrCode * EUpowerCodes[]  = {
     &code_na103Code,
     &code_eu113Code,
     &code_eu114Code,
-    &code_samsungOFFCode,
     &code_na065Code,
     &code_eu116Code,
     &code_eu117Code,
@@ -7069,7 +7145,7 @@ extern "C" struct IrCode * EUpowerCodes[]  = {
     &code_eu120Code,
     &code_eu121Code,
     &code_eu122Code,
-    &code_eu123Code,
+    //&code_eu123Code,
     &code_eu124Code,
     &code_eu126Code,
     &code_eu127Code,
@@ -7083,8 +7159,8 @@ extern "C" struct IrCode * EUpowerCodes[]  = {
     &code_eu135Code,
     &code_eu136Code,
     &code_eu137Code,
-    &code_eu138Code,
-    &code_eu139Code,
+    //&code_eu138Code,
+    //&code_eu139Code,
 };
 
 

@@ -1,6 +1,6 @@
 /**************************************************
 
-TV-B-Gone main.h for Arduino version 0.002
+TV-B-Gone main.h for Arduino version 0.4
 
   The original TV-B-Gone kit firmware is:
   TV-B-Gone Firmware version 1.2
@@ -43,6 +43,10 @@ TV-B-Gone main.h for Arduino version 0.002
   Changed the IRLED pin from 2 to 4, since GPIO2 on the ESP32-C3 goes High for ~2sec 
      while programming through the bootloader (which will burn out the IR LEDs).
   Added IR_RCVR pin for eventually adding IR code learning (which is not yet implemented at all).
+
+  8-Nov-2026    Mitch Altman
+  Change from V2 r3 to V2 r4 (one pushbutton switch for "Do It !" plus a slide switch to determing Zone EU or NA)
+  WORLDcodes also updated to include more POWER-codes and duplicate POWER-codes removed
 
 
 
@@ -92,11 +96,11 @@ we make use of the following macros
 #define FALSE 0
 #define TRUE 1
 
-// What pins do what
+// Which ESP32-C3 GPIO pins do what
 #define VISLED 8
 #define IRLED 4
-#define BUTTON_NA 10
-#define BUTTON_EU 9
+#define SWITCH_ZONE 10
+#define BUTTON_DO_IT 9
 #define IR_RCVR 3    // This is not implemented yet, 
                      // but will eventually be for learning new IR codes with an IR Receiver on this pin
 

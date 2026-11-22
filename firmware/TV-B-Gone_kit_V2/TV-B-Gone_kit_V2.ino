@@ -1,5 +1,5 @@
 /*
-  This TV-B-Gone sketch is for the TV-B-Gone V2 kit
+  This TV-B-Gone sketch is for the TV-B-Gone V2 r4 kit
      using the ESP32-C3 Super Mini board.
         This sketch will also work for both: 
            ESP32 WEMOS D1 MINI and HOPE badge Rel 0.4.18 (with ESP32-C3)
@@ -20,14 +20,14 @@
      Upload Speed:  921600
 
 
-  When you click the NA or EU pushbutton:
-      quickly blink the visible LED 3x for NA and 6x for EU
+  When you click the "Do It !" pushbutton, S1:
+      quickly blink the visible LED 3x for NA and 6x for EU (determined by the NA/EU Zone switch, S2)
       for all codes for the given region (NA or EU):
            blip the visible LED
            grab the info for the next POWER-Code from WORLDcodes.cpp
            transmit the POWER-Code on the IR LED (using the ESP32 LEDC library for PWM)
            delay 205 msec
-           If the EU or NA push-button is pushed while transmitting the database of POWER-Codes,
+           If the "Do It !" push-button is pushed while transmitting the database of POWER-Codes,
                 then start transmitting the entire sequence again from the beginning.
       quickly blink the visible LED 3x for NA and 6x for EU
 
@@ -37,10 +37,10 @@
        -- Source to GND
        -- Gate through a 56 Ohm resistor to digital output pin GPIO4
        --    47K Pull-down resistor between Gate and GND
-       -- Drain to 1 Ohm (1/2W) resistor to IR333 LED to +4.5V (LED Anode to +4.5V)
-       --    (It is possible to use severl IR333/1 Ohm resistor pairs in parallel)
-  - NA pushbutton attached between digital input pin GPIO10 and GND (with internal pullup resistor enabled)
-  - EU pushbutton attached between digital input pin GPIO9 and GND (with internal pullup resistor enabled)
+       -- Drain to 39 Ohm (1/2W) resistor to IR333 LED to +4.5V (LED Anode to +4.5V)
+       --    (For the V2 r4 kit, we use four IR333 / 39 Ohm resistor pairs in parallel)
+  - "Do It !" pushbutton attached between digital input pin GPIO9 and GND (with internal pullup resistor enabled)
+  - NA/EU Zone SPST slide switch attached between digital input pin GPI10 and GND (with internal pullup resistor enabled) -- EU when grounded Low, NA when pulled-High
   - (For the visible LED indicator, we use the built-in LED on the ESP32-C3 Super Mini, which is internally connected to GPIO8)
 
 
@@ -62,6 +62,11 @@
 
   19-May-2026   Mitch Altman
   Updated the comments, above, to reflect the most recent hardware.
+
+  8-Nov-2026    Mitch Altman
+  Change from V2 r3 to V2 r4 (one pushbutton switch for "Do It !" plus a slide switch to determing Zone EU or NA)
+  WORLDcodes also updated to include more POWER-codes and duplicate POWER-codes removed
+
 
 
   Creative Commons CC BY-SA 4.0
@@ -90,10 +95,9 @@
 #define PWM_CHANNEL 0            // PWM channel to use (for this sketch, which channel we use isn't important)
 
 // variables
-int buttonStateNA = 0;         // for reading the NA pushbutton status
-int buttonStateEU = 0;         // for reading the EU pushbutton status
-int buttonStateNA_again = 0;   // for reading the NA pushbutton status if it is pushed during the transmission of the POWER-Codes
-int buttonStateEU_again = 0;   // for reading the EU pushbutton status if it is pushed during the transmission of the POWER-Codes
+int switchState = 0;           // for reading the Zone slide switch status (NA or EU)
+int buttonStateDoIt = 0;       // for reading the "Do It !" pushbutton status
+int buttonStateDoIt_again = 0; // for reading the "Do It !" pushbutton status if it is pushed during the transmission of the POWER-Codes
 int region;                    // keep track of either NA or EU
 int startOver;                 // for starting the transmission over from the beginning, if the user presses a button while transmitting
 int numCodes;                  // number of POWER-Codes to transmit (will be set to either num_NAcodes or num_EUcodes, depending on which region we're transmitting)
@@ -122,16 +126,16 @@ void setup() {
   Serial.begin(9600);                 // use Serial Monitor for debugging purposes
   delay(100);                         // short delay to let the serial hardware start
 
-  pinMode(VISLED, OUTPUT);            // initialize the visible LED pin as an output (Green LED)
-  pinMode(IRLED, OUTPUT);             // initialize the IR LED pin as an output
-  pinMode(BUTTON_NA, INPUT_PULLUP);   // initialize the NA pushbutton pin as an input with pull-up resistor enabled (Green button)
-  pinMode(BUTTON_EU, INPUT_PULLUP);   // initialize the EU pushbutton pin as an input with pull-up resistor enabled (Red button)
+  pinMode(VISLED, OUTPUT);              // initialize the visible LED pin as an output (Blue LED on the ESP32-C3)
+  pinMode(IRLED, OUTPUT);               // initialize the IR LED pin as an output
+  pinMode(SWITCH_ZONE, INPUT_PULLUP);   // initialize the Zone switch pin as an input with pull-up resistor enabled
+  pinMode(BUTTON_DO_IT, INPUT_PULLUP);  // initialize the "Do It !" pushbutton pin as an input with pull-up resistor enabled (Red button)
 
   // "startOver" will become TRUE if the user pushes either the NA or EU push-button while transmitting the POWER-Codes
   startOver = FALSE;
 
   Serial.println(".....TV-B-Gone on an ESP32-C3 Super Mini board.....");
-  Serial.println("                       V0.2");
+  Serial.println("                       V0.4");
   Serial.println("");
   Serial.println("");
 }
@@ -140,16 +144,14 @@ void setup() {
 /****************************************/
 /****************************************/
 void loop() {
-  // check the two push-buttons
-  buttonStateNA = digitalRead(BUTTON_NA);      // buttonStateNA is normally HIGH, but LOW when NA button is pressed
-  buttonStateEU = digitalRead(BUTTON_EU);      // buttonStateEU is normally HIGH, but LOW when EU button is pressed
+  // check the "Do It !" push-button
+  buttonStateDoIt = digitalRead(BUTTON_DO_IT);  // buttonStateDoIt is normally HIGH, but LOW when "Do It !" button is pressed
 
 Start_transmission:
 
   if (startOver == TRUE) {
-    buttonStateNA = buttonStateNA_again;
-    buttonStateEU = buttonStateEU_again;
-    // "startOver" will become TRUE if the user pushes either the NA or EU push-button while transmitting the POWER-Codes
+    buttonStateDoIt = buttonStateDoIt_again;
+    // "startOver" will become TRUE if the user pushes either the "Do It !" push-button while transmitting the POWER-Codes
     startOver = FALSE;
     Serial.println("");
     Serial.println("");
@@ -158,13 +160,15 @@ Start_transmission:
     Serial.println("");
   }
 
-  // check if either of the pushbuttons are pressed (both are LOW while pressed)
-  // NOTE: if both the NA and the EU push-buttons are pushed, then NA will be chosen
-  if ( (!buttonStateNA || !buttonStateEU) == HIGH ) {
+  // check if the "Do It !" pushbutton was pressed (it is LOW while pressed)
+  if ( !buttonStateDoIt == HIGH ) {
 
-    delay(250);   // wait a while after pressing the NA or EU push-button
+    delay(250);   // wait a while after pressing the "Do It !" push-button
 
-    if (buttonStateNA == LOW) {
+    // check the Zone slide switch
+    switchState = digitalRead(SWITCH_ZONE);    // switchStatye is either NA (HIGH) or EU (LOW)
+
+    if (switchState == NA) {
       region = NA;
       numCodes = num_NAcodes;   // number of POWER-Codes to transmit for the NA database
       blinkLEDnTimes(3);        // blink the visible LED quickly 3 times to indicate NA
@@ -177,7 +181,7 @@ Start_transmission:
       //Serial.println( sizeof(*NApowerCodes) );
       Serial.println("");
     }
-    else if (buttonStateEU == LOW) {
+    else if (switchState == EU) {
       region = EU;
       numCodes = num_EUcodes;  // number of POWER-Codes to transmit for the EU database
       blinkLEDnTimes(6);       // blink the visible LED quickly 6 times to indicate EU
@@ -192,7 +196,7 @@ Start_transmission:
     }
     else {
       blinkLEDnTimes(25);    // blink the visible LED quickly 25 times to indicate an error (this should never happen)
-      DEBUGP( Serial.println("ERROR: no button pressed, yet transmission started") );
+      DEBUGP( Serial.println("ERROR: transmission started with undefined Zone") );
       DEBUGP( Serial.println("") );
     }
 
@@ -265,14 +269,13 @@ Start_transmission:
       DEBUGP( Serial.println("") );
 
       // delay for a while between sending POWER-Codes (to give IR receiver on TVs long enough to reset themselves after receiving other TV-B-Gone POWER-Codes)
-      delay(TIME_BETWEEN_CODES - VIS_LED_BLIP_TIME);   // Since we already waited for VIS_LED_BLIP_TIME msec, we can subtract this amount from TIME_BETWEEN_CODES
+      delay(TIME_BETWEEN_CODES - VIS_LED_BLIP_TIME);      // Since we already waited for VIS_LED_BLIP_TIME msec, we can subtract this amount from TIME_BETWEEN_CODES
 
-      // check the two push-buttons to see if the user wants to start the transmission of POWER-Codes over from the start of the database
-      buttonStateNA_again = digitalRead(BUTTON_NA);      // buttonStateNA is normally HIGH, but LOW when NA button is pressed
-      buttonStateEU_again = digitalRead(BUTTON_EU);      // buttonStateEU is normally HIGH, but LOW when EU button is pressed
-      // check if either of the pushbuttons are pressed (both are LOW while pressed)
-      // if a button is pushed, then break from this main "for" loop so we can start the transmission of all POWER-Codes over from the beginning
-      if ( (!buttonStateNA_again || !buttonStateEU_again) == HIGH ) {
+      // check the "Do It !" push-button to see if the user wants to start the transmission of POWER-Codes over from the start of the database
+      buttonStateDoIt_again = digitalRead(BUTTON_DO_IT);  // buttonStateDoIt is normally HIGH, but LOW when button is pressed
+      // check if the "Do It !" pushbutton was pressed (it is LOW while pressed)
+      // if the button was pushed, then break from this main "for" loop so we can start the transmission of all POWER-Codes over from the beginning
+      if ( !buttonStateDoIt_again == HIGH ) {
         startOver = TRUE;
         break;
       }
@@ -283,23 +286,23 @@ Start_transmission:
 
     Serial.println("");
     Serial.print("Finished transmitting entire database for ");
-    if (buttonStateNA == LOW) {
+    if (switchState == NA) {
       Serial.println("NA.");
     }
-    else if (buttonStateEU == LOW) {
+    else if (switchState == EU) {
       Serial.println("EU.");
     }
     else {
-      DEBUGP( Serial.println("ERROR.") );
+      DEBUGP( Serial.println("ERROR.") );  // this should never happen
     }
     Serial.println("");
     Serial.println("");
 
     delay(500);   // wait a while after transmission of POWER-Codes
-    if (buttonStateNA == LOW) {
+    if (switchState == NA) {
       blinkLEDnTimes(3);   // blink the visible LED quickly 3 times to indicate end of NA transmission
     }
-    else if (buttonStateEU == LOW) {
+    else if (switchState == EU) {
       blinkLEDnTimes(6);   // blink the visible LED quickly 6 times to indicate end of EU transmission
     }
     else {
@@ -309,7 +312,7 @@ Start_transmission:
 
   }
 
-  // neither NA nor EU push-button were pressed
+  // the "Do It !" push-button was not pressed
   else {
     digitalWrite(IRLED, LOW);    // make sure that the IR LED is off
     digitalWrite(VISLED, HIGH);  // make sure that the visible LED is off (the built-in LED on the ESP32-C3 Super Mini is active-LOW (HIGH turns OFF the LED) )
