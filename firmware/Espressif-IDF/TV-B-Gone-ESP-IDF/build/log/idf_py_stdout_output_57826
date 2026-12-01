@@ -1,0 +1,359 @@
+Command: /Users/mitch/.espressif/tools/python/v6.1/venv/bin/python /Users/mitch/.espressif/v6.1/esp-idf/tools/idf_monitor.py -p /dev/cu.usbmodem1401 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --revision 3 --decode-panic backtrace /Users/mitch/Downloads/Projects/TV-B-Gone kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build/TV-B-Gone-ESP-IDF.elf /Users/mitch/Downloads/Projects/TV-B-Gone kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build/bootloader/bootloader.elf -m '/Users/mitch/.espressif/tools/python/v6.1/venv/bin/python' '/Users/mitch/.espressif/v6.1/esp-idf/tools/idf.py' '-p' '/dev/cu.usbmodem1401'
+task: Returned from app_main()
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038432c
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5830,len:0x155c
+load:0x403cbf10,len:0xd10
+load:0x403ce710,len:0x2fdc
+entry 0x403cbf1a
+[0;32mI (24) boot: ESP-IDF v6.1 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 30 2026 17:29:13[0m
+[0;32mI (25) boot: chip revision: v0.4[0m
+[0;32mI (25) boot: efuse block revision: v1.3[0m
+[0;32mI (28) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (32) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (35) boot.esp32c3: SPI Flash Size : 2MB[0m
+[0;32mI (39) boot: Enabling RNG early entropy source...[0m
+[0;32mI (44) boot: Partition Table:[0m
+[0;32mI (46) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (53) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (59) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (66) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (72) boot: End of partition table[0m
+[0;32mI (75) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0a518h ( 42264) map[0m
+[0;32mI (90) esp_image: segment 1: paddr=0001a540 vaddr=3fc8b000 size=05ad8h ( 23256) load[0m
+[0;32mI (94) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=178e8h ( 96488) map[0m
+[0;32mI (113) esp_image: segment 3: paddr=00037910 vaddr=3fc90ad8 size=038ach ( 14508) load[0m
+[0;32mI (116) esp_image: segment 4: paddr=0003b1c4 vaddr=40380000 size=0afech ( 45036) load[0m
+[0;32mI (126) esp_image: segment 5: paddr=000461b8 vaddr=50000000 size=00024h (    36) load[0m
+[0;32mI (131) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (131) boot: Disabling RNG early entropy source...[0m
+[0;32mI (146) cpu_start: Unicore app[0m
+[0;32mI (154) cpu_start: GPIO 20 and 21 are used as console UART I/O pins[0m
+[0;32mI (155) cpu_start: Pro cpu start user code[0m
+[0;32mI (155) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (156) app_init: Application information:[0m
+[0;32mI (160) app_init: Project name:     TV-B-Gone-ESP-IDF[0m
+[0;32mI (165) app_init: App version:      1[0m
+[0;32mI (168) app_init: Compile time:     Nov 30 2026 17:29:10[0m
+[0;32mI (173) app_init: ELF file SHA256:  954ebd731...[0m
+[0;32mI (178) app_init: ESP-IDF:          v6.1[0m
+[0;32mI (181) efuse_init: Min chip rev:     v0.3[0m
+[0;32mI (185) efuse_init: Max chip rev:     v1.99 [0m
+[0;32mI (189) efuse_init: Chip rev:         v0.4[0m
+[0;32mI (193) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (199) heap_init: At 3FC95430 len 0002ABD0 (170 KiB): RAM[0m
+[0;32mI (205) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM[0m
+[0;32mI (211) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM[0m
+[0;32mI (217) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM[0m
+[0;32mI (223) spi_flash: detected chip: generic[0m
+[0;32mI (226) spi_flash: flash io: dio[0m
+[0;33mW (229) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (241) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (247) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (254) main_task: Started on CPU0[0m
+[0;32mI (254) main_task: Calling app_main()[0m
+[0;32mI (254) tvbgone_core: TV-B-Gone IR hardware configuration done[0m
+[0;32mI (264) button: IoT Button Version: 4.2.3[0m
+[0;32mI (264) main_task: Returned from app_main()[0m
+[0;32mI (15094) TV-B-Gone: EU button pressed[0m
+[0;32mI (15594) tvbgone_core: Starting EU send[0m
+[0;32mI (15594) tvbgone_core: Transmitting EU POWER-Code 0...[0m
+[0;32mI (15724) tvbgone_core: Done[0m
+[0;32mI (15924) tvbgone_core: Transmitting EU POWER-Code 1...[0m
+[0;32mI (16094) tvbgone_core: Done[0m
+[0;32mI (16294) tvbgone_core: Transmitting EU POWER-Code 2...[0m
+[0;32mI (16384) tvbgone_core: Done[0m
+[0;32mI (16584) tvbgone_core: Transmitting EU POWER-Code 3...[0m
+[0;32mI (16774) tvbgone_core: Done[0m
+[0;32mI (16974) tvbgone_core: Transmitting EU POWER-Code 4...[0m
+[0;32mI (17194) tvbgone_core: Done[0m
+[0;32mI (17394) tvbgone_core: Transmitting EU POWER-Code 5...[0m
+[0;32mI (17554) tvbgone_core: Done[0m
+[0;32mI (17754) tvbgone_core: Transmitting EU POWER-Code 6...[0m
+[0;32mI (17884) tvbgone_core: Done[0m
+[0;32mI (18084) tvbgone_core: Transmitting EU POWER-Code 7...[0m
+[0;32mI (18304) tvbgone_core: Done[0m
+[0;32mI (18504) tvbgone_core: Transmitting EU POWER-Code 8...[0m
+[0;32mI (18634) tvbgone_core: Done[0m
+[0;32mI (18834) tvbgone_core: Transmitting EU POWER-Code 9...[0m
+[0;32mI (19064) tvbgone_core: Done[0m
+[0;32mI (19264) tvbgone_core: Transmitting EU POWER-Code 10...[0m
+[0;32mI (19484) tvbgone_core: Done[0m
+[0;32mI (19684) tvbgone_core: Transmitting EU POWER-Code 11...[0m
+[0;32mI (19904) tvbgone_core: Done[0m
+[0;32mI (20104) tvbgone_core: Transmitting EU POWER-Code 12...[0m
+[0;32mI (20164) tvbgone_core: Done[0m
+[0;32mI (20364) tvbgone_core: Transmitting EU POWER-Code 13...[0m
+[0;32mI (20424) tvbgone_core: Done[0m
+[0;32mI (20624) tvbgone_core: Transmitting EU POWER-Code 14...[0m
+[0;32mI (20754) tvbgone_core: Done[0m
+[0;32mI (20954) tvbgone_core: Transmitting EU POWER-Code 15...[0m
+[0;32mI (21014) tvbgone_core: Done[0m
+[0;32mI (21214) tvbgone_core: Transmitting EU POWER-Code 16...[0m
+[0;32mI (21334) tvbgone_core: Done[0m
+[0;32mI (21534) tvbgone_core: Transmitting EU POWER-Code 17...[0m
+[0;32mI (21574) tvbgone_core: Stop requested[0m
+[1;31mE (21574) tvbgone_core: send_region_once(304): failed to transmit EU POWER-Code 17[0m
+[0;32mI (21574) tvbgone_core: Single send stopped[0m
+[0;32mI (21574) TV-B-Gone: Transmission interrupted[0m
+[0;32mI (22424) TV-B-Gone: EU button pressed[0m
+[0;32mI (22924) tvbgone_core: Starting EU send[0m
+[0;32mI (22924) tvbgone_core: Transmitting EU POWER-Code 0...[0m
+[0;32mI (23054) tvbgone_core: Done[0m
+[0;32mI (23254) tvbgone_core: Transmitting EU POWER-Code 1...[0m
+[0;32mI (23424) tvbgone_core: Done[0m
+[0;32mI (23624) tvbgone_core: Transmitting EU POWER-Code 2...[0m
+[0;32mI (23714) tvbgone_core: Done[0m
+[0;32mI (23914) tvbgone_core: Transmitting EU POWER-Code 3...[0m
+[0;32mI (24104) tvbgone_core: Done[0m
+[0;32mI (24304) tvbgone_core: Transmitting EU POWER-Code 4...[0m
+[0;32mI (24524) tvbgone_core: Done[0m
+[0;32mI (24724) tvbgone_core: Transmitting EU POWER-Code 5...[0m
+[0;32mI (24884) tvbgone_core: Done[0m
+[0;32mI (25084) tvbgone_core: Transmitting EU POWER-Code 6...[0m
+[0;32mI (25214) tvbgone_core: Done[0m
+[0;32mI (25414) tvbgone_core: Transmitting EU POWER-Code 7...[0m
+[0;32mI (25634) tvbgone_core: Done[0m
+[0;32mI (25834) tvbgone_core: Transmitting EU POWER-Code 8...[0m
+[0;32mI (25964) tvbgone_core: Done[0m
+[0;32mI (26164) tvbgone_core: Transmitting EU POWER-Code 9...[0m
+[0;32mI (26394) tvbgone_core: Done[0m
+[0;32mI (26594) tvbgone_core: Transmitting EU POWER-Code 10...[0m
+[0;32mI (26814) tvbgone_core: Done[0m
+[0;32mI (27014) tvbgone_core: Transmitting EU POWER-Code 11...[0m
+[0;32mI (27234) tvbgone_core: Done[0m
+[0;32mI (27434) tvbgone_core: Transmitting EU POWER-Code 12...[0m
+[0;32mI (27494) tvbgone_core: Done[0m
+[0;32mI (27694) tvbgone_core: Transmitting EU POWER-Code 13...[0m
+[0;32mI (27754) tvbgone_core: Done[0m
+[0;32mI (27954) tvbgone_core: Transmitting EU POWER-Code 14...[0m
+[0;32mI (28084) tvbgone_core: Done[0m
+[0;32mI (28284) tvbgone_core: Transmitting EU POWER-Code 15...[0m
+[0;32mI (28344) tvbgone_core: Done[0m
+[0;32mI (28544) tvbgone_core: Transmitting EU POWER-Code 16...[0m
+[0;32mI (28664) tvbgone_core: Done[0m
+[0;32mI (28864) tvbgone_core: Transmitting EU POWER-Code 17...[0m
+[0;32mI (29054) tvbgone_core: Done[0m
+[0;32mI (29254) tvbgone_core: Transmitting EU POWER-Code 18...[0m
+[0;32mI (29354) tvbgone_core: Done[0m
+[0;32mI (29554) tvbgone_core: Transmitting EU POWER-Code 19...[0m
+[0;32mI (29884) tvbgone_core: Done[0m
+[0;32mI (30014) tvbgone_core: Stop requested[0m
+[1;31mE (30024) tvbgone_core: send_region_once(313): stopped during transmit gap[0m
+[0;32mI (30024) tvbgone_core: Single send stopped[0m
+[0;32mI (30024) TV-B-Gone: Transmission interrupted[0m
+[0;32mI (30444) TV-B-Gone: NA button pressed[0m
+[0;32mI (30944) tvbgone_core: Starting NA send[0m
+[0;32mI (30944) tvbgone_core: Transmitting NA POWER-Code 0...[0m
+[0;32mI (31034) tvbgone_core: Done[0m
+[0;32mI (31234) tvbgone_core: Transmitting NA POWER-Code 1...[0m
+[0;32mI (31294) tvbgone_core: Done[0m
+[0;32mI (31494) tvbgone_core: Transmitting NA POWER-Code 2...[0m
+[0;32mI (31614) tvbgone_core: Done[0m
+[0;32mI (31814) tvbgone_core: Transmitting NA POWER-Code 3...[0m
+[0;32mI (32004) tvbgone_core: Done[0m
+[0;32mI (32204) tvbgone_core: Transmitting NA POWER-Code 4...[0m
+[0;32mI (32424) tvbgone_core: Done[0m
+[0;32mI (32624) tvbgone_core: Transmitting NA POWER-Code 5...[0m
+[0;32mI (32844) tvbgone_core: Done[0m
+[0;32mI (33044) tvbgone_core: Transmitting NA POWER-Code 6...[0m
+[0;32mI (33174) tvbgone_core: Done[0m
+[0;32mI (33374) tvbgone_core: Transmitting NA POWER-Code 7...[0m
+[0;32mI (33534) tvbgone_core: Done[0m
+[0;32mI (33734) tvbgone_core: Transmitting NA POWER-Code 8...[0m
+[0;32mI (33964) tvbgone_core: Done[0m
+[0;32mI (33994) tvbgone_core: Stop requested[0m
+[1;31mE (34004) tvbgone_core: send_region_once(313): stopped during transmit gap[0m
+[0;32mI (34004) tvbgone_core: Single send stopped[0m
+[0;32mI (34004) TV-B-Gone: Transmission interrupted[0m
+[0;32mI (34844) TV-B-Gone: EU button pressed[0m
+[0;32mI (35344) tvbgone_core: Starting EU send[0m
+[0;32mI (35344) tvbgone_core: Transmitting EU POWER-Code 0...[0m
+[0;32mI (35474) tvbgone_core: Done[0m
+[0;32mI (35674) tvbgone_core: Transmitting EU POWER-Code 1...[0m
+[0;32mI (35844) tvbgone_core: Done[0m
+[0;32mI (36044) tvbgone_core: Transmitting EU POWER-Code 2...[0m
+[0;32mI (36134) tvbgone_core: Done[0m
+[0;32mI (36334) tvbgone_core: Transmitting EU POWER-Code 3...[0m
+[0;32mI (36524) tvbgone_core: Done[0m
+[0;32mI (36724) tvbgone_core: Transmitting EU POWER-Code 4...[0m
+[0;32mI (36944) tvbgone_core: Done[0m
+[0;32mI (37144) tvbgone_core: Transmitting EU POWER-Code 5...[0m
+[0;32mI (37304) tvbgone_core: Done[0m
+[0;32mI (37504) tvbgone_core: Transmitting EU POWER-Code 6...[0m
+[0;32mI (37634) tvbgone_core: Done[0m
+[0;32mI (37834) tvbgone_core: Transmitting EU POWER-Code 7...[0m
+[0;32mI (38054) tvbgone_core: Done[0m
+[0;32mI (38254) tvbgone_core: Transmitting EU POWER-Code 8...[0m
+[0;32mI (38384) tvbgone_core: Done[0m
+[0;32mI (38584) tvbgone_core: Transmitting EU POWER-Code 9...[0m
+[0;32mI (38614) tvbgone_core: Stop requested[0m
+[1;31mE (38614) tvbgone_core: send_region_once(304): failed to transmit EU POWER-Code 9[0m
+[0;32mI (38614) tvbgone_core: Single send stopped[0m
+[0;32mI (38614) TV-B-Gone: Transmission interrupted[0m
+[0;32mI (39034) TV-B-Gone: NA button pressed[0m
+[0;32mI (39534) tvbgone_core: Starting NA send[0m
+[0;32mI (39534) tvbgone_core: Transmitting NA POWER-Code 0...[0m
+[0;32mI (39624) tvbgone_core: Done[0m
+[0;32mI (39824) tvbgone_core: Transmitting NA POWER-Code 1...[0m
+[0;32mI (39884) tvbgone_core: Done[0m
+[0;32mI (40084) tvbgone_core: Transmitting NA POWER-Code 2...[0m
+[0;32mI (40204) tvbgone_core: Done[0m
+[0;32mI (40404) tvbgone_core: Transmitting NA POWER-Code 3...[0m
+[0;32mI (40594) tvbgone_core: Done[0m
+[0;32mI (40794) tvbgone_core: Transmitting NA POWER-Code 4...[0m
+[0;32mI (41014) tvbgone_core: Done[0m
+[0;32mI (41214) tvbgone_core: Transmitting NA POWER-Code 5...[0m
+[0;32mI (41434) tvbgone_core: Done[0m
+[0;32mI (41634) tvbgone_core: Transmitting NA POWER-Code 6...[0m
+[0;32mI (41764) tvbgone_core: Done[0m
+[0;32mI (41964) tvbgone_core: Transmitting NA POWER-Code 7...[0m
+[0;32mI (42124) tvbgone_core: Done[0m
+[0;32mI (42324) tvbgone_core: Transmitting NA POWER-Code 8...[0m
+[0;32mI (42554) tvbgone_core: Done[0m
+[0;32mI (42574) tvbgone_core: Stop requested[0m
+[1;31mE (42584) tvbgone_core: send_region_once(313): stopped during transmit gap[0m
+[0;32mI (42584) tvbgone_core: Single send stopped[0m
+[0;32mI (42584) TV-B-Gone: Transmission interrupted[0m
+[0;32mI (43424) TV-B-Gone: EU button pressed[0m
+[0;32mI (43924) tvbgone_core: Starting EU send[0m
+[0;32mI (43924) tvbgone_core: Transmitting EU POWER-Code 0...[0m
+[0;32mI (44054) tvbgone_core: Done[0m
+[0;32mI (44254) tvbgone_core: Transmitting EU POWER-Code 1...[0m
+[0;32mI (44424) tvbgone_core: Done[0m
+[0;32mI (44624) tvbgone_core: Transmitting EU POWER-Code 2...[0m
+[0;32mI (44714) tvbgone_core: Done[0m
+[0;32mI (44914) tvbgone_core: Transmitting EU POWER-Code 3...[0m
+[0;32mI (45104) tvbgone_core: Done[0m
+[0;32mI (45304) tvbgone_core: Transmitting EU POWER-Code 4...[0m
+[0;32mI (45524) tvbgone_core: Done[0m
+[0;32mI (45724) tvbgone_core: Transmitting EU POWER-Code 5...[0m
+[0;32mI (45884) tvbgone_core: Done[0m
+[0;32mI (46084) tvbgone_core: Transmitting EU POWER-Code 6...[0m
+[0;32mI (46214) tvbgone_core: Done[0m
+[0;32mI (46414) tvbgone_core: Transmitting EU POWER-Code 7...[0m
+[0;32mI (46634) tvbgone_core: Done[0m
+[0;32mI (46834) tvbgone_core: Transmitting EU POWER-Code 8...[0m
+[0;32mI (46964) tvbgone_core: Done[0m
+[0;32mI (47164) tvbgone_core: Transmitting EU POWER-Code 9...[0m
+[0;32mI (47394) tvbgone_core: Done[0m
+[0;32mI (47594) tvbgone_core: Transmitting EU POWER-Code 10...[0m
+[0;32mI (47724) tvbgone_core: Stop requested[0m
+[1;31mE (47724) tvbgone_core: send_region_once(304): failed to transmit EU POWER-Code 10[0m
+[0;32mI (47724) tvbgone_core: Single send stopped[0m
+[0;32mI (47724) TV-B-Gone: Transmission interrupted[0m
+[0;32mI (51344) TV-B-Gone: NA button pressed[0m
+[0;32mI (51844) tvbgone_core: Starting NA send[0m
+[0;32mI (51844) tvbgone_core: Transmitting NA POWER-Code 0...[0m
+[0;32mI (51934) tvbgone_core: Done[0m
+[0;32mI (52134) tvbgone_core: Transmitting NA POWER-Code 1...[0m
+[0;32mI (52194) tvbgone_core: Done[0m
+[0;32mI (52394) tvbgone_core: Transmitting NA POWER-Code 2...[0m
+[0;32mI (52514) tvbgone_core: Done[0m
+[0;32mI (52714) tvbgone_core: Transmitting NA POWER-Code 3...[0m
+[0;32mI (52904) tvbgone_core: Done[0m
+[0;32mI (53104) tvbgone_core: Transmitting NA POWER-Code 4...[0m
+[0;32mI (53324) tvbgone_core: Done[0m
+[0;32mI (53524) tvbgone_core: Transmitting NA POWER-Code 5...[0m
+[0;32mI (53744) tvbgone_core: Done[0m
+[0;32mI (53944) tvbgone_core: Transmitting NA POWER-Code 6...[0m
+[0;32mI (54074) tvbgone_core: Done[0m
+[0;32mI (54274) tvbgone_core: Transmitting NA POWER-Code 7...[0m
+[0;32mI (54434) tvbgone_core: Done[0m
+[0;32mI (54634) tvbgone_core: Transmitting NA POWER-Code 8...[0m
+[0;32mI (54864) tvbgone_core: Done[0m
+[0;32mI (55064) tvbgone_core: Transmitting NA POWER-Code 9...[0m
+[0;32mI (55294) tvbgone_core: Done[0m
+[0;32mI (55494) tvbgone_core: Transmitting NA POWER-Code 10...[0m
+[0;32mI (55664) tvbgone_core: Done[0m
+[0;32mI (55864) tvbgone_core: Transmitting NA POWER-Code 11...[0m
+[0;32mI (55944) tvbgone_core: Stop requested[0m
+[1;31mE (55944) tvbgone_core: send_region_once(304): failed to transmit NA POWER-Code 11[0m
+[0;32mI (55944) tvbgone_core: Single send stopped[0m
+[0;32mI (55944) TV-B-Gone: Transmission interrupted[0m
+[0;32mI (56364) TV-B-Gone: NA button pressed[0m
+[0;32mI (56864) tvbgone_core: Starting NA send[0m
+[0;32mI (56864) tvbgone_core: Transmitting NA POWER-Code 0...[0m
+[0;32mI (56954) tvbgone_core: Done[0m
+[0;32mI (57154) tvbgone_core: Transmitting NA POWER-Code 1...[0m
+[0;32mI (57214) tvbgone_core: Done[0m
+[0;32mI (57414) tvbgone_core: Transmitting NA POWER-Code 2...[0m
+[0;32mI (57534) tvbgone_core: Done[0m
+[0;32mI (57734) tvbgone_core: Transmitting NA POWER-Code 3...[0m
+[0;32mI (57924) tvbgone_core: Done[0m
+[0;32mI (58124) tvbgone_core: Transmitting NA POWER-Code 4...[0m
+[0;32mI (58344) tvbgone_core: Done[0m
+[0;32mI (58544) tvbgone_core: Transmitting NA POWER-Code 5...[0m
+[0;32mI (58564) tvbgone_core: Stop requested[0m
+[1;31mE (58564) tvbgone_core: send_region_once(304): failed to transmit NA POWER-Code 5[0m
+[0;32mI (58564) tvbgone_core: Single send stopped[0m
+[0;32mI (58564) TV-B-Gone: Transmission interrupted[0m
+[0;32mI (62604) TV-B-Gone: NA button pressed[0m
+[0;32mI (63104) tvbgone_core: Starting NA send[0m
+[0;32mI (63104) tvbgone_core: Transmitting NA POWER-Code 0...[0m
+[0;32mI (63194) tvbgone_core: Done[0m
+[0;32mI (63394) tvbgone_core: Transmitting NA POWER-Code 1...[0m
+[0;32mI (63454) tvbgone_core: Done[0m
+[0;32mI (63654) tvbgone_core: Transmitting NA POWER-Code 2...[0m
+[0;32mI (63774) tvbgone_core: Done[0m
+[0;32mI (63974) tvbgone_core: Transmitting NA POWER-Code 3...[0m
+[0;32mI (64164) tvbgone_core: Done[0m
+[0;32mI (64364) tvbgone_core: Transmitting NA POWER-Code 4...[0m
+[0;32mI (64584) tvbgone_core: Done[0m
+[0;32mI (64784) tvbgone_core: Transmitting NA POWER-Code 5...[0m
+[0;32mI (65004) tvbgone_core: Done[0m
+[0;32mI (65204) tvbgone_core: Transmitting NA POWER-Code 6...[0m
+[0;32mI (65334) tvbgone_core: Done[0m
+[0;32mI (65534) tvbgone_core: Transmitting NA POWER-Code 7...[0m
+[0;32mI (65694) tvbgone_core: Done[0m
+[0;32mI (65894) tvbgone_core: Transmitting NA POWER-Code 8...[0m
+[0;32mI (66124) tvbgone_core: Done[0m
+[0;32mI (66324) tvbgone_core: Transmitting NA POWER-Code 9...[0m
+[0;32mI (66554) tvbgone_core: Done[0m
+[0;32mI (66754) tvbgone_core: Transmitting NA POWER-Code 10...[0m
+[0;32mI (66924) tvbgone_core: Done[0m
+[0;32mI (67124) tvbgone_core: Transmitting NA POWER-Code 11...[0m
+[0;32mI (67344) tvbgone_core: Done[0m
+[0;32mI (67544) tvbgone_core: Transmitting NA POWER-Code 12...[0m
+[0;32mI (67604) tvbgone_core: Done[0m
+[0;32mI (67804) tvbgone_core: Transmitting NA POWER-Code 13...[0m
+[0;32mI (67934) tvbgone_core: Done[0m
+[0;32mI (68134) tvbgone_core: Transmitting NA POWER-Code 14...[0m
+[0;32mI (68194) tvbgone_core: Done[0m
+[0;32mI (68394) tvbgone_core: Transmitting NA POWER-Code 15...[0m
+[0;32mI (68524) tvbgone_core: Done[0m
+[0;32mI (68724) tvbgone_core: Transmitting NA POWER-Code 16...[0m
+[0;32mI (68944) tvbgone_core: Done[0m
+[0;32mI (69144) tvbgone_core: Transmitting NA POWER-Code 17...[0m
+[0;32mI (69314) tvbgone_core: Done[0m
+[0;32mI (69514) tvbgone_core: Transmitting NA POWER-Code 18...[0m
+[0;32mI (69734) tvbgone_core: Done[0m
+[0;32mI (69934) tvbgone_core: Transmitting NA POWER-Code 19...[0m
+[0;32mI (70154) tvbgone_core: Done[0m
+[0;32mI (70354) tvbgone_core: Transmitting NA POWER-Code 20...[0m
+[0;32mI (70574) tvbgone_core: Done[0m
+[0;32mI (70774) tvbgone_core: Transmitting NA POWER-Code 21...[0m
+[0;32mI (70844) tvbgone_core: Done[0m
+[0;32mI (71044) tvbgone_core: Transmitting NA POWER-Code 22...[0m
+[0;32mI (71274) tvbgone_core: Done[0m
+[0;32mI (71474) tvbgone_core: Transmitting NA POWER-Code 23...[0m
+[0;32mI (71804) tvbgone_core: Done[0m
+[0;32mI (72004) tvbgone_core: Transmitting NA POWER-Code 24...[0m
+[0;32mI (72064) tvbgone_core: Done[0m
+[0;32mI (72264) tvbgone_core: Transmitting NA POWER-Code 25...[0m
+[0;32mI (72644) tvbgone_core: Done[0m
+[0;32mI (72844) tvbgone_core: Transmitting NA POWER-Code 26...[0m
+[0;32mI (72994) tvbgone_core: Done[0m
+[0;32mI (73194) tvbgone_core: Transmitting NA POWER-Code 27...[0m
+[0;32mI (73294) tvbgone_core: Done[0m
+[0;32mI (73494) tvbgone_core: Transmitting NA POWER-Code 28...[0m
+[0;32mI (73714) tvbgone_core: Done[0m
+[0;32mI (73914) tvbgone_core: Transmitting NA POWER-Code 29...[0m
+[0;32mI (74174) tvbgone_core: Done[0m
+[0;32mI (74374) tvbgone_core: Transmitting NA POWER-Code 30...[0m
+[0;32mI (74434) tvbgone_core: Done[0m

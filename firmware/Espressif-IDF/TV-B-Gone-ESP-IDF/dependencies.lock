@@ -1,0 +1,45 @@
+dependencies:
+  espressif/button:
+    component_hash: 26345e8700d3c6435925f9a8f246d224f9c1b99f937c243fe400844eec514b4a
+    dependencies:
+    - name: espressif/cmake_utilities
+      registry_url: https://components.espressif.com
+      require: private
+      version: '*'
+    - name: idf
+      require: private
+      version: '>=4.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 4.2.3
+  espressif/cmake_utilities:
+    component_hash: afc935d5a93cda71ce3223b817de128d07484439d585e6fe613bde820e17f36a
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=4.1'
+    source:
+      registry_url: https://components.espressif.com
+      type: service
+    version: 1.4.1
+  idf:
+    source:
+      type: idf
+    version: 6.1.0
+  pedrominatel/tv-b-gone:
+    component_hash: dfa1bfecae4e4f48f9bf2063d61c60f9cf5d601b89aaece959a83099ae01e86d
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.5'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 0.3.1
+direct_dependencies:
+- espressif/button
+- pedrominatel/tv-b-gone
+manifest_hash: 80bfba9e8e89b7bb19ea7fae23d37e0f3da646fca5df722fd1a9050629c0d478
+target: esp32c3
+version: 3.0.0

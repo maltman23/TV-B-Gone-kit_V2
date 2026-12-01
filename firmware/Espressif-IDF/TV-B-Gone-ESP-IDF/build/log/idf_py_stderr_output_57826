@@ -1,0 +1,8 @@
+Command: /Users/mitch/.espressif/tools/python/v6.1/venv/bin/python /Users/mitch/.espressif/v6.1/esp-idf/tools/idf_monitor.py -p /dev/cu.usbmodem1401 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --revision 3 --decode-panic backtrace /Users/mitch/Downloads/Projects/TV-B-Gone kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build/TV-B-Gone-ESP-IDF.elf /Users/mitch/Downloads/Projects/TV-B-Gone kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build/bootloader/bootloader.elf -m '/Users/mitch/.espressif/tools/python/v6.1/venv/bin/python' '/Users/mitch/.espressif/v6.1/esp-idf/tools/idf.py' '-p' '/dev/cu.usbmodem1401'
+--- esp-idf-monitor 1.10.0 on /dev/cu.usbmodem1401 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+--- 0x4038432c: rv_utils_wait_for_intr at /Users/mitch/.espressif/v6.1/esp-idf/components/riscv/include/riscv/rv_utils.h:84(inlined by) esp_cpu_wait_for_intr at /Users/mitch/.espressif/v6.1/esp-idf/components/esp_hw_support/cpu.c:62
+--- 0x403cbf10: esp_bootloader_get_description at /Users/mitch/.espressif/v6.1/esp-idf/components/esp_bootloader_format/esp_bootloader_desc.c:40
+--- 0x403ce710: is_xmc_chip_strict at /Users/mitch/.espressif/v6.1/esp-idf/components/bootloader_support/bootloader_flash/src/bootloader_flash.c:911
+--- 0x403cbf1a: call_start_cpu0 at /Users/mitch/.espressif/v6.1/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+

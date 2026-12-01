@@ -26,6 +26,7 @@ Acer, Admiral, Aiko, Alleron, Anam National, AOC, Apex, Baur, Bell&Howell, Brill
   
 ## Future Ideas/Plans  
   
+* Update the Espressif-IDF version of the firmware to the latest POWER-code database and for the V2 r5 PCB
 * Implement firmware for making use of the included IR receiver for learning new OFF-Codes
 * Implement my own IR receiver hardware for better characterizing all IR remote control codes
 * Add Espressif-IDF support, with a button that works on any browser that supports WebUSB  

@@ -1,0 +1,52 @@
+Command: ninja flash
+[1/5] cd "/Users/mitch/Downloads/Projects/TV-B-Gone kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build" && /Users/mitch/.espressif/tools/python/v6.1/venv/bin/python /Users/mitch/.espressif/v6.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/mitch/Downloads/Projects/TV-B-Gone\ kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build/partition_table/partition-table.bin /Users/mitch/Downloads/Projects/TV-B-Gone\ kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build/TV-B-Gone-ESP-IDF.bin
+TV-B-Gone-ESP-IDF.bin binary size 0x36200 bytes. Smallest app partition is 0x100000 bytes. 0xc9e00 bytes (79%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd "/Users/mitch/Downloads/Projects/TV-B-Gone kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build/bootloader" && /Users/mitch/.espressif/tools/python/v6.1/venv/bin/python /Users/mitch/.espressif/v6.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /Users/mitch/Downloads/Projects/TV-B-Gone\ kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/build/bootloader/bootloader.bin
+Bootloader binary size 0x52a0 bytes. 0x2d60 bytes (35%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] Running utility command for flash
+esptool --chip esp32c3 -p /dev/cu.usbmodem1401 -b 460800 --before=default-reset --after=hard-reset write-flash --flash-mode dio --flash-freq 80m --flash-size 2MB 0x0 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0x10000 TV-B-Gone-ESP-IDF.bin --skip-flashed
+esptool v5.6.0
+Serial port /dev/cu.usbmodem1401:
+Connecting....
+[1A[2K[1A[2KConnected to ESP32-C3 on /dev/cu.usbmodem1401:
+Chip type:          ESP32-C3 (QFN32) (revision v0.4)
+Features:           Wi-Fi, BT 5 (LE), Single Core, 160MHz, Embedded Flash 4MB (XMC)
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+MAC:                ac:27:6e:45:e7:30
+
+Uploading stub flasher...
+Running stub flasher...
+[1A[2K[1A[2KStub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00000000...
+SHA digest in image updated.
+Comparing flash contents against new data...
+[1A[2KFlash will be erased from 0x00000000 to 0x00005fff...
+Compressed 21152 bytes to 13417...
+[2KWriting at 0x000052a0 [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m 100.0% 13.10kB/13.10kB [0s] 
+[1A[2K[1A[2KWrote 21152 bytes (13417 compressed) at 0x00000000 in 0.2 seconds (1054.0 kbit/s).
+Verifying written data...
+[1A[2KHash of data verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+Comparing flash contents against new data...
+[1A[2K'partition_table/partition-table.bin' at 0x00008000 already in flash, skipping write.
+
+Writing 'TV-B-Gone-ESP-IDF.bin' at 0x00010000...
+Comparing flash contents against new data...
+[1A[2KFlash will be erased from 0x00010000 to 0x00046fff...
+Compressed 221696 bytes to 108174...
+[2KWriting at 0x0001c24c [38;2;249;38;114m━━━━[0m[38;2;249;38;114m╸[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━━━━━━[0m  15.1% 16.00kB/105.64kB [0s] [2KWriting at 0x00024675 [38;2;249;38;114m━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━━━━━━━━━━[0m  30.3% 32.00kB/105.64kB [0s] [2KWriting at 0x0002bf2e [38;2;249;38;114m━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m[38;5;237m━━━━━━━━━━━━━━━━[0m  45.4% 48.00kB/105.64kB [0s] [2KWriting at 0x00032cd5 [38;2;249;38;114m━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━━━━━━[0m  60.6% 64.00kB/105.64kB [0s] [2KWriting at 0x0003af46 [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━[0m[38;2;249;38;114m╸[0m[38;5;237m━━━━━━━[0m  75.7% 80.00kB/105.64kB [0s] [2KWriting at 0x00041765 [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━[0m  90.9% 96.00kB/105.64kB [0s] [2KWriting at 0x00046200 [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m 100.0% 105.64kB/105.64kB [0s] 
+[1A[2K[1A[2KWrote 221696 bytes (108174 compressed) at 0x00010000 in 0.7 seconds (2412.1 kbit/s).
+Verifying written data...
+[1A[2KHash of data verified.
+
+Hard resetting via RTS pin...

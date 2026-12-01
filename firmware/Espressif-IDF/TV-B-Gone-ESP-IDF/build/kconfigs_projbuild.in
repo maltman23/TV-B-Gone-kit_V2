@@ -1,0 +1,7 @@
+source "/Users/mitch/.espressif/v6.1/esp-idf/components/app_update/Kconfig.projbuild"
+source "/Users/mitch/.espressif/v6.1/esp-idf/components/bootloader/Kconfig.projbuild"
+source "/Users/mitch/.espressif/v6.1/esp-idf/components/esp_app_format/Kconfig.projbuild"
+source "/Users/mitch/.espressif/v6.1/esp-idf/components/esp_rom/Kconfig.projbuild"
+source "/Users/mitch/.espressif/v6.1/esp-idf/components/esptool_py/Kconfig.projbuild"
+source "/Users/mitch/.espressif/v6.1/esp-idf/components/partition_table/Kconfig.projbuild"
+source "/Users/mitch/Downloads/Projects/TV-B-Gone kit/V2/Firmware/Firmware/TV-B-Gone-kit_V2-main-IDF_fork_r5/firmware/Espressif-IDF/TV-B-Gone-ESP-IDF/main/Kconfig.projbuild"
